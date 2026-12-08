@@ -15,7 +15,7 @@
 
 ## 当前阶段
 
-**第 0 章 · 地基**：课 0（项目脚手架）进入收尾——三稿有条件通过，`.gitignore` 已修正，待提交、写心得。任务卡见 [plans/01-地基.md](plans/01-地基.md)。
+**第 0 章 · 地基**：课 0 ✅（2026-12-08）；课 1 `init` 进行中。任务卡：[plans/01-地基.md](plans/01-地基.md) · [plans/02-课1-init.md](plans/02-课1-init.md)。
 
 ## 里程碑
 
@@ -27,7 +27,7 @@
 | M4 | 真 git status 认可 ChaseGit 的 index | ⬜ | |
 | M5 | 用 ChaseGit 管理一个真实项目（狗粮） | ⬜ | |
 
-## 阶段一 · ChaseGit in Python（0 / 16 课）
+## 阶段一 · ChaseGit in Python（1 / 16 课）
 
 ### 准备
 
@@ -37,12 +37,12 @@
 
 ### 第 0 章 · 地基
 
-> 任务卡：[plans/01-地基.md](plans/01-地基.md)
+> 任务卡：[plans/01-地基.md](plans/01-地基.md) · 课 1：[plans/02-课1-init.md](plans/02-课1-init.md)
 
 | # | 课程 | 状态 | 日期 |
 |:---:|---|---|---|
-| 0 | 项目脚手架 | 🔄 | |
-| 1 | init | ⬜ | |
+| 0 | 项目脚手架 | ✅ | 2026-12-08 |
+| 1 | init | 🔄 | |
 | 2 | 对象库底层（hash-object / cat-file） | ⬜ | |
 
 ### 第 1 章 · 对象宇宙
