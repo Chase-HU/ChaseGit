@@ -1,0 +1,1 @@
+__version__ = "chase version 0.1.0"

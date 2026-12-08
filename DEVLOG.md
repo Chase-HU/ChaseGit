@@ -51,6 +51,51 @@
 
 ---
 
+## 2026-12-08 20:17 · 课 0 · 框架初稿评审
+
+- **状态**：初稿已有 argparse、包结构、`python3 -m chasegit` 入口；课 0 未完成（`tests/test_cli.py` 为空，契约未达标）。
+- **评审发现**：`main` 无 argv；捕获 `SystemExit` 后打印而非返回，导致 `--version` 输出多出一个 `0`、未知命令进程退出码仍是 0；裸执行无帮助；版本格式不是 `chase version 0.1.0`；缺根目录 `chase`；缺 `.gitignore`。
+- **文档更新**：任务卡新增「课 0 初稿评审」清单；第 6 节扩写为「冒烟测试零基础」（unittest、输出捕获、subprocess、4 条测试清单）。
+- **下一步**：按评审清单修代码，再写 3 条 main 级 + 1 条入口级测试，跑 `python3 -m unittest discover -s tests -v`。
+- **耗时**：—
+- **心得**：待补（可随时补写，不阻塞课程）。
+
+---
+
+## 2026-12-08 21:14 · 课 0 · 二稿评审
+
+- **状态**：`./chase` 已可执行；`--version` / 裸执行 / 未知命令的进程级行为基本符合契约；`unittest` 报 3 条通过。
+- **评价结论**：打回（方向对，5 个阻塞项未清）。
+- **发现**：裸执行测试缺 `test_` 前缀，实际只跑 3 条不是 4 条；`main([])` 返回 `None`（`print_help()` 后没 return）；`__main__.py` 的调试 print 污染 stdout，两个入口输出不一致；仍缺 `.gitignore`；测试全是 subprocess，没有 main 级测试。
+- **验证**：`python3 -m chasegit --version` 多出 `run python script> ...` 一行；`repr(main([]))` 为 `None`；unittest 列表只有 3 条。
+- **下一步**：删除调试 print；main 裸路径 `return 0`；重命名测试并补 3 条 main 级测试；补 `.gitignore`；重跑 `python3 -m unittest discover -s tests -v`。
+- **耗时**：—
+- **心得**：待补（可随时补写，不阻塞课程）。
+
+---
+
+## 2026-12-08 22:50 · 课 0 · 三稿评价（有条件通过）
+
+- **状态**：7 条测试全部被发现并通过；`main([])` 返回 0；调试 print 已去掉；两个入口输出一致。
+- **评价结论**：有条件通过——只差 `.gitignore` 规则（`.chasegit/__pycache__` / `.tests/__pycache__` 写错，`git check-ignore` 未命中）。
+- **验证**：unittest `Ran 7 tests ... OK`；`./chase --version`、裸执行、未知命令退出码正确；`python3 -m chasegit --version` 输出干净；`git check-ignore` 两个 pycache 均未命中。
+- **下一步**：`.gitignore` 改为 `__pycache__/`、`*.pyc`，验证、提交课 0、写心得、回复“过”。
+- **耗时**：—
+- **心得**：待补（可随时补写，不阻塞课程）。
+
+---
+
+## 2026-12-08 22:53 · 课 0 · `.gitignore` 修正
+
+- **改动**：`.gitignore` 改为 `__pycache__/`、`*.pyc`（原规则 `.chasegit/__pycache__`、`.tests/__pycache__` 前缀写错）。
+- **为什么**：原规则未命中，`git add .` 会把 `__pycache__` 带进仓库。
+- **验证**：`git check-ignore -v` 对 `chasegit/__pycache__` 和 `tests/__pycache__` 下的 pyc 文件均命中，退出码 0。
+- **耗时**：—
+- **心得**：
+这是我玩电脑这么多年以来第一次手搓的工业级工具的开发， 我切实感受到原来之前玩的都是‘小儿科’， 工业级的模块化设计， smoketest， 这些都很优美切规范， 在手搓的过程中有点痛苦但好玩。 
+
+---
+
 <!-- 下一课条目模板（复制使用）
 
 ## YYYY-MM-DD HH:MM · 课 N · 标题
