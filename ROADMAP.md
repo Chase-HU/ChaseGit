@@ -15,8 +15,7 @@
 
 ## 当前阶段
 
-**阶段 A · v0.1 save**：先写设计卡 `decisions/001-v0.1-storage.md`，我 review 后再实现。
-任务卡：[plans/10-v0.1-save.md](plans/10-v0.1-save.md)
+**阶段 A · v0.1 save**：设计已采纳（2026-12-10 13:33），进入实现。任务卡：[plans/10-v0.1-save.md](plans/10-v0.1-save.md)
 
 ## 已完成
 
