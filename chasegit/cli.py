@@ -1,6 +1,7 @@
 import argparse
 from . import __version__
-from .commands.init import cmd_init
+from .commands.save import cmd_save
+from .commands.list import cmd_list
 parser = argparse.ArgumentParser(prog = "chase", description= "ChaseGit: A mini git built from scratch by ChaseHu.")
 parser.add_argument("-v", "--version", action="version", version= __version__, help = "Show the verison of ChaseGit")
 
@@ -11,20 +12,28 @@ sub = parser.add_subparsers(dest="command", metavar="command")
 # <command>
 
 
-
-# -----init---------
-# 注册 init_command 
-initer = sub.add_parser("init", help="Create an empty ChaseGit repository")
-initer.add_argument("path", nargs='?', default=".")
-# 在initer 的 Namespace 中 塞一个键叫 "func" 值为 cmd_init 的函数地址
-initer.set_defaults(func=cmd_init)
+# -----save---------
+# 注册 save 
+saver = sub.add_parser("save", help = "Save a snapshot of the current directory")
+saver.add_argument("-m", "--message", default="")
+saver.set_defaults(func = cmd_save)
 # ------------------
 
+
+#-----list-----------
+# regist List 
+lister = sub.add_parser("list", help = "List saved snapshots")
+lister.set_defaults(func = cmd_list)
 def main(argv : list[str])->int:
     try:
         args = parser.parse_args(argv)
-        if args.command == "init":
-            print("done_init")
+        
+        if args.command is not None:
+            return(args.func(args))
+            
+        else:
+            parser.print_help()
             return 0
+            
     except SystemExit as exc:
         return exc.code
