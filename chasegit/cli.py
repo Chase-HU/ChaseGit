@@ -2,6 +2,8 @@ import argparse
 from . import __version__
 from .commands.save import cmd_save
 from .commands.list import cmd_list
+from .commands.restore import cmd_restore
+
 parser = argparse.ArgumentParser(prog = "chase", description= "ChaseGit: A mini git built from scratch by ChaseHu.")
 parser.add_argument("-v", "--version", action="version", version= __version__, help = "Show the verison of ChaseGit")
 
@@ -37,3 +39,11 @@ def main(argv : list[str])->int:
             
     except SystemExit as exc:
         return exc.code
+
+
+#--------restore-----------
+restorer = sub.add_parser("restore", help = "restore the current worksapce to the given snapshot")
+restorer.add_argument("id", help = "The snapshot's id you want to restore")
+restorer.set_defaults(func = cmd_restore)
+
+

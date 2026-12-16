@@ -399,3 +399,36 @@
 - **下一步**：建 GitHub 仓库 `Chase-HU.github.io`，按方案做 M0 骨架与部署。
 - **耗时**：—
 - **心得**：待补（可随时补写，不阻塞课程）。
+
+---
+
+## 2026-12-15 14:39 · 准备 · uv 独立 Python 环境
+
+- **改动**：仓库根新增 `.venv/`（`uv venv --python 3.14`，CPython 3.14.4），`uv pip install colorama`；`.gitignore` 增 `.venv/`。`chase` 通过 `~/.local/bin/chase` 软链加入 PATH。
+- **为什么**：让本仓库依赖（colorama）与系统/conda 环境隔离；后续依赖用 `uv pip install` 管理。
+- **改动（后续）**：`chase` shebang 从 `#!/usr/bin/env python3` 改为 `#!/home/hch/文档/h_projects/FromScrach/ChaseGit/.venv/bin/python`，默认固定用本仓库 `.venv`。
+- **验证**：`.venv/bin/python --version` → 3.14.4；`.venv/bin/python chase --version` → `chase version 0.1.0`；`/tmp` 下 `chase --version` 同样走 `.venv`、输出 `chase version 0.1.0`；`git status` 不再显示 `.venv/`。
+- **耗时**：—
+- **心得**：待补（可随时补写，不阻塞课程）。
+
+---
+
+## 2026-12-15 18:00 · v0.3 · restore 初稿评审（打回）
+
+- **改动**：用户提交 `chasegit/commands/restore.py` 与 `cli.py` 的 restore 注册。
+- **验证**：临时目录实测 `chase save` 后 `chase restore 1` 打印 `Fail to find snapshots: 1` 又打印成功，退出 0；`chase restore abc` 抛 `ValueError` traceback、退出 1。静态检查：`find_snapshots` 缺 `return res`；`copy_workspace` 只删多余目录不删多余文件，且会把工作区 `.chase/`、`.git/` 当多余目录 `rmtree`；异常被吞、无回滚、退出码恒 0；未复用 `create_snapshot` 生成 `pre-restore` 快照；`snapshot_id` 未设 `type=int`；坏 meta / 重复 id / 缺字段未按设计卡失败。
+- **结论**：打回。阻塞项 9 条已写入任务卡第 14 节。
+- **下一步**：按第 14 节修改 `restore.py` / `cli.py`，重跑第 7 节手动清单。
+- **耗时**：—
+- **心得**：待补（可随时写，不阻塞课程）。
+
+---
+
+## 2026-12-16 · v0.3 · 修订安全网：固定单份备份目录
+
+- **改动**：用户决定恢复前的备份不写进 `.chase/snapshots/`，改为固定目录 `.chase/mirror_snap/`，只保留一份、每次 restore 先删旧目录再复制覆盖；不进 `chase list`，成功后不能用 `chase restore` 撤销。更新 `decisions/003-v0.3-restore.md`（约束、选项 B、输出形状、失败回滚、边界规则、放弃方案、后果、验证、修订记录）与 `plans/12-v0.3-restore.md`（第 7 节清单、第 9 节约束、第 11 节施工指南、第 12 节修订注、第 13 节变更记录）。
+- **为什么**：用户希望只留一份恢复前备份，不污染快照列表和 id。
+- **验证**：无（文档修订；代码待按新方案实现）。
+- **下一步**：按修订后的设计卡继续实现/修正 `restore.py` 与 `cli.py`。
+- **耗时**：—
+- **心得**：待补（可随时写，不阻塞课程）。
